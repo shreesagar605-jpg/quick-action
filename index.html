@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUICK ACTION — Connected Road-Safety &amp; Civic Ecosystem</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">QA</div>
+        <div class="brand-text">
+          <span class="brand-name">QUICK ACTION</span>
+          <span class="brand-sub">Road-Safety Ecosystem</span>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <label class="role-label" for="activeRoleSelect">Active Operator View</label>
+        <select id="activeRoleSelect" class="select-input">
+          <option value="ecosystem">Unified Command (All)</option>
+          <option value="owner">Vehicle Owner</option>
+          <option value="responder">112 / 108 Responder</option>
+          <option value="civic">Civic / NHAI Officer</option>
+        </select>
+        <div class="role-user" id="activeUserDisplay">Signed in: Shree Sagar (Founder)</div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-dot dot-cyan"></span>
+          <span>Command Overview</span>
+        </button>
+        <button class="nav-item" data-view="vehicles">
+          <span class="nav-dot dot-blue"></span>
+          <span>1. Vehicle &amp; Devices</span>
+        </button>
+        <button class="nav-item" data-view="ai">
+          <span class="nav-dot dot-purple"></span>
+          <span>2. QUICK ACTION AI</span>
+        </button>
+        <button class="nav-item" data-view="response">
+          <span class="nav-dot dot-red"></span>
+          <span>3. QUICK ACTION RESPONSE</span>
+          <span class="nav-badge badge-red" id="navResponseBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="civic">
+          <span class="nav-dot dot-amber"></span>
+          <span>4. QUICK ACTION CIVIC</span>
+          <span class="nav-badge badge-amber" id="navCivicBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="verification">
+          <span class="nav-dot dot-green"></span>
+          <span>5. Verification Loop</span>
+          <span class="nav-badge badge-green" id="navVerifyBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="differentiation">
+          <span class="nav-dot dot-slate"></span>
+          <span>Market &amp; IP Matrix</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-sm btn-full" id="btnSimulatePipeline">
+          + Trigger Live Road Event
+        </button>
+        <button class="btn btn-ghost btn-sm btn-full" id="btnResetDemo">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Command Overview</h1>
+            <p class="page-subtitle" id="pageSubtitle">End-to-end connected driver-to-civic road safety intelligence</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span id="telemetryStatusText">Telemetry Mesh Online</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnQuickSOS">
+            Simulate Crash SOS
+          </button>
+        </div>
+      </header>
+
+      <!-- Live 5-Stage Ecosystem Pipeline Strip -->
+      <section class="pipeline-strip" aria-label="Ecosystem Pipeline">
+        <div class="pipe-step" data-jump="vehicles">
+          <span class="pipe-num">01</span>
+          <div>
+            <div class="pipe-title">Vehicle Owner</div>
+            <div class="pipe-meta" id="pipeVehiclesCount">0 Vehicles Paired</div>
+          </div>
+        </div>
+        <div class="pipe-arrow">&#8594;</div>
+        <div class="pipe-step" data-jump="ai">
+          <span class="pipe-num">02</span>
+          <div>
+            <div class="pipe-title">QUICK ACTION AI</div>
+            <div class="pipe-meta" id="pipeAiCount">0 Detections</div>
+          </div>
+        </div>
+        <div class="pipe-arrow">&#8594;</div>
+        <div class="pipe-step" data-jump="response">
+          <span class="pipe-num">03</span>
+          <div>
+            <div class="pipe-title">RESPONSE</div>
+            <div class="pipe-meta" id="pipeResponseCount">0 Active Incidents</div>
+          </div>
+        </div>
+        <div class="pipe-arrow">&#8594;</div>
+        <div class="pipe-step" data-jump="civic">
+          <span class="pipe-num">04</span>
+          <div>
+            <div class="pipe-title">CIVIC</div>
+            <div class="pipe-meta" id="pipeCivicCount">0 Agency Tickets</div>
+          </div>
+        </div>
+        <div class="pipe-arrow">&#8594;</div>
+        <div class="pipe-step" data-jump="verification">
+          <span class="pipe-num">05</span>
+          <div>
+            <div class="pipe-title">Verification</div>
+            <div class="pipe-meta" id="pipeVerifyCount">0 Verified</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toast Notification Banner -->
+      <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+      <!-- View Containers -->
+      <main class="content-scroll">
+
+        <!-- VIEW 1: COMMAND OVERVIEW -->
+        <section class="view active" id="view-overview">
+          <div class="kpi-grid" id="overviewKpis"></div>
+
+          <div class="grid-two-wide">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Live India Corridor Intelligence Map</h2>
+                  <p class="muted">Click any node to inspect GPS coordinates, evidence hash, and agency status</p>
+                </div>
+                <div class="chip-group" id="mapFilterChips">
+                  <button class="chip active" data-map-filter="all">All</button>
+                  <button class="chip" data-map-filter="accident">Accidents</button>
+                  <button class="chip" data-map-filter="hazard">Civic Hazards</button>
+                  <button class="chip" data-map-filter="verified">Verified</button>
+                </div>
+              </div>
+              <div class="map-wrap">
+                <canvas id="corridorMapCanvas" width="760" height="390"></canvas>
+                <div class="map-inspector" id="mapInspector">
+                  <span class="muted">Select a corridor node on the map to inspect real-time telemetry and workflow stage.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Live Connected Event Stream</h2>
+                  <p class="muted">Real-time cross-module trace from dashcam to verification</p>
+                </div>
+              </div>
+              <div class="timeline-feed" id="overviewFeed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: VEHICLE OWNER & DEVICES -->
+        <section class="view" id="view-vehicles">
+          <div class="grid-two">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Vehicle Owner Login &amp; Registration</h2>
+                  <p class="muted">Register an Indian RTO vehicle &amp; pair AI dashcam / IMU hardware</p>
+                </div>
+              </div>
+              <form id="vehicleRegForm" class="form-grid">
+                <div class="form-group">
+                  <label for="ownerNameInput">Owner Full Name</label>
+                  <input id="ownerNameInput" type="text" required placeholder="e.g., Shree Sagar" />
+                </div>
+                <div class="form-group">
+                  <label for="ownerPhoneInput">Owner Mobile (+91)</label>
+                  <input id="ownerPhoneInput" type="text" required placeholder="+91 98450 11223" />
+                </div>
+                <div class="form-group">
+                  <label for="plateInput">Vehicle Registration No.</label>
+                  <input id="plateInput" type="text" required placeholder="KA-01-MJ-4821" />
+                </div>
+                <div class="form-group">
+                  <label for="vehicleModelInput">Vehicle Type &amp; Model</label>
+                  <input id="vehicleModelInput" type="text" required placeholder="Tata Nexon EV (SUV)" />
+                </div>
+                <div class="form-group">
+                  <label for="iceContactInput">ICE Emergency Contact</label>
+                  <input id="iceContactInput" type="text" required placeholder="+91 99001 44556 (Family)" />
+                </div>
+                <div class="form-group">
+                  <label for="cameraDeviceInput">Paired Camera / Sensor Kit</label>
+                  <select id="cameraDeviceInput" class="select-input">
+                    <option value="QA-Cam Pro 4K + 6-Axis IMU">QA-Cam Pro 4K + 6-Axis IMU</option>
+                    <option value="QA-Dash Dual + GPS/OBD-II">QA-Dash Dual + GPS/OBD-II</option>
+                    <option value="Smartphone Edge AI Mount">Smartphone Edge AI Mount</option>
+                  </select>
+                </div>
+                <div class="form-group form-span-2">
+                  <button type="submit" class="btn btn-primary">Register Vehicle &amp; Pair Device</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Hardware Telemetry Health</h2>
+                  <p class="muted">Live connection status of edge AI cameras, GPS lock &amp; tamper vault</p>
+                </div>
+              </div>
+              <div id="deviceHealthList" class="stack-list"></div>
+            </div>
+          </div>
+
+          <div class="card mt-16">
+            <div class="card-header">
+              <h2>Registered Connected Vehicles</h2>
+              <span class="muted" id="vehicleTableCount"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Plate</th>
+                    <th>Owner</th>
+                    <th>Vehicle</th>
+                    <th>Paired Hardware</th>
+                    <th>Corridor / City</th>
+                    <th>ICE Contact</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="vehiclesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: QUICK ACTION AI -->
+        <section class="view" id="view-ai">
+          <div class="grid-two-wide">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>QUICK ACTION AI — Live Dashcam &amp; Hazard Vision</h2>
+                  <p class="muted">Simulated Indian road feed + custom photo upload with real-time CV bounding boxes</p>
+                </div>
+                <div class="inline-actions">
+                  <select id="aiScenarioSelect" class="select-input select-sm">
+                    <option value="pothole">Bengaluru ORR — Severe Pothole Cluster</option>
+                    <option value="waterlogging">NH-44 Flyover — Water Stagnation &amp; Drain Block</option>
+                    <option value="streetlight">Chennai Anna Salai — Outage &amp; Missing Cover</option>
+                    <option value="accident">NH-48 Highway — High-G Collision Impact</option>
+                  </select>
+                  <button class="btn btn-outline btn-sm" id="btnToggleFeed">Pause Feed</button>
+                </div>
+              </div>
+
+              <div class="dashcam-stage">
+                <canvas id="dashcamCanvas" width="740" height="400"></canvas>
+              </div>
+
+              <div class="ai-controls-bar">
+                <div class="inline-actions">
+                  <select id="aiVehicleSelect" class="select-input select-sm"></select>
+                  <button class="btn btn-primary btn-sm" id="btnCaptureHazard">
+                    Capture &amp; Route AI Detection
+                  </button>
+                </div>
+                <label class="btn btn-outline btn-sm file-btn">
+                  Upload Road Photo
+                  <input type="file" id="roadImageUpload" accept="image/*" hidden />
+                </label>
+                <button class="btn btn-ghost btn-sm" id="btnClearUpload" style="display:none;">
+                  Resume Live Cam
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Edge Sensor &amp; G-Force Telemetry</h2>
+                  <p class="muted">IMU shockwave &amp; Road Roughness Index (IRI m/km)</p>
+                </div>
+              </div>
+              <canvas id="telemetryChartCanvas" width="380" height="170"></canvas>
+              <div class="telemetry-stats" id="aiLiveStats"></div>
+              <div class="divider"></div>
+              <h3 class="subhead">Recent AI Detections</h3>
+              <div class="stack-list compact-scroll" id="aiDetectionsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: QUICK ACTION RESPONSE -->
+        <section class="view" id="view-response">
+          <div class="grid-two">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Emergency Incident &amp; SOS Queue</h2>
+                  <p class="muted">Automated crash detection, 112/108 coordination &amp; ICE alerts</p>
+                </div>
+              </div>
+              <div id="responseIncidentList" class="stack-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Evidence Preservation Vault (SHA-256)</h2>
+                  <p class="muted">Tamper-evident pre/post-impact telemetry &amp; chain of custody</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="btnExportEvidence">Export JSON Bundle</button>
+              </div>
+              <div id="evidenceVaultDetail" class="vault-panel">
+                <p class="muted">Select an incident on the left to inspect its cryptographic evidence record.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: QUICK ACTION CIVIC -->
+        <section class="view" id="view-civic">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>QUICK ACTION CIVIC — Agency Routing &amp; SLA Tracker</h2>
+                <p class="muted">Automated eligibility triage to BBMP, Greater Chennai Corp, NHAI &amp; BMC</p>
+              </div>
+              <div class="inline-actions">
+                <select id="civicAgencyFilter" class="select-input select-sm">
+                  <option value="all">All Agencies</option>
+                  <option value="BBMP Bengaluru">BBMP Bengaluru</option>
+                  <option value="NHAI Highway Authority">NHAI Highway Authority</option>
+                  <option value="Greater Chennai Corp">Greater Chennai Corp</option>
+                  <option value="BMC Mumbai">BMC Mumbai</option>
+                </select>
+                <select id="civicStatusFilter" class="select-input select-sm">
+                  <option value="all">All Statuses</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Assigned">Assigned</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Awaiting Verification">Awaiting Verification</option>
+                  <option value="Verified Closed">Verified Closed</option>
+                  <option value="Reopened">Reopened</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ticket ID</th>
+                    <th>Hazard &amp; Location</th>
+                    <th>Severity / IRI</th>
+                    <th>Routed Agency</th>
+                    <th>SLA Window</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="civicTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: VERIFICATION LOOP -->
+        <section class="view" id="view-verification">
+          <div class="grid-two">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Closed-Loop Repair Verification Queue</h2>
+                  <p class="muted">Crowdsourced vehicle pass-by &amp; inspector confirmation</p>
+                </div>
+              </div>
+              <div id="verificationQueueList" class="stack-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Before vs. After Telemetry &amp; Visual Audit</h2>
+                  <p class="muted">Verifies physical road surface &amp; IRI roughness reduction</p>
+                </div>
+              </div>
+              <div id="verificationAuditPanel">
+                <p class="muted">Select a verification case to compare pre-repair and post-repair evidence.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: MARKET & IP MATRIX -->
+        <section class="view" id="view-differentiation">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Competitive Landscape &amp; Connected Differentiation</h2>
+                <p class="muted">Why integrating all 5 stages makes QUICK ACTION distinct from siloed road-monitoring tools</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table matrix-table">
+                <thead>
+                  <tr>
+                    <th>Capability</th>
+                    <th>Nayan Tech (India)</th>
+                    <th>RoadMetrics (Bengaluru)</th>
+                    <th>RoadBounce (India)</th>
+                    <th>NHAI Dashcam Drive</th>
+                    <th class="highlight-col">QUICK ACTION Platform</th>
+                  </tr>
+                </thead>
+                <tbody id="competitorMatrixBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-two mt-16">
+            <div class="card">
+              <div class="card-header">
+                <h2>Strategic Differentiator Architecture</h2>
+              </div>
+              <ul class="strategy-list">
+                <li><strong>Unified Driver-to-Civic Loop:</strong> Connects private/fleet dashcams directly to 112/108 emergency response AND municipal/NHAI repair SLAs in one pipeline.</li>
+                <li><strong>Cryptographic Evidence Vault:</strong> Instant SHA-256 sealing of G-force, GPS, and video frames protects drivers in insurance &amp; legal disputes.</li>
+                <li><strong>Crowdsourced Post-Repair Audit:</strong> Prevents "paper-only closures" by requiring a subsequent vehicle pass-by or sensor IRI drop before closing civic tickets.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2>Patent &amp; Prior-Art Readiness Checklist</h2>
+              </div>
+              <div id="readinessChecklist" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/crypto-utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/canvas-sim.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
