@@ -20,3 +20,13 @@ No Node.js or Python installation is required.
   Then open `http://localhost:8765/` in your browser.
 - **Option B (Direct File):**
   Open `index.html` directly in Microsoft Edge or Google Chrome.
+
+## Live Demo & GitHub Sync
+
+- **Public URL (GitHub Pages):** https://shreesagar605-jpg.github.io/quick-action/
+- **Repository:** https://github.com/shreesagar605-jpg/quick-action
+
+Whenever you make local edits, push them directly to `main` (which automatically updates the live GitHub Pages site) using:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\sync-github.ps1 -Message "Describe your change"
+```
